@@ -33,7 +33,7 @@ section{padding-block:30px 6px}
 /* testata */
 .hero{background:var(--blue);color:#fff}
 .hero .in{max-width:1040px;margin:auto;display:grid}
-.scene{display:block;width:100%;height:clamp(230px,62vw,330px)}
+.scene{display:block;width:100%;height:clamp(200px,56vw,330px)}
 .hero .tx{padding:18px max(16px,4vw) 26px;display:grid;gap:10px;align-content:center;justify-items:start}
 .hero .tx p{color:#e3e8ff;max-width:46ch}
 @media(min-width:760px){.hero .in{grid-template-columns:1.1fr 1fr;max-width:none}.scene{height:400px}}
@@ -107,7 +107,12 @@ summary{font-weight:650;min-height:44px;display:flex;align-items:center;gap:8px;
 .bmi u{position:absolute;top:13px;width:6px;height:28px;margin-left:-3px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--bg)}.bmi u.g{background:var(--bg);box-shadow:0 0 0 2px var(--ink)}
 .k{display:inline-block;width:6px;height:14px;border-radius:3px;background:var(--ink);margin:0 6px 0 2px;vertical-align:-2px}.k.g{background:var(--bg);box-shadow:0 0 0 2px var(--ink);margin-left:10px}
 .cmp{display:flex;gap:2px;height:22px;margin:16px 0 12px}.cmp i{background:var(--blue);border-radius:5px}.cmp .f{background:var(--peach)}
-#top{background:var(--deep);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:5px 12px;min-height:30px}
+#bar{background:var(--deep);color:#fff;display:flex;align-items:center;padding:env(safe-area-inset-top,0px) 6px 0 16px;min-height:44px}#top{flex:1;font-size:13px;font-weight:600}#bar a{color:#fff;display:grid;place-items:center;min-width:44px;height:44px;padding:0 10px;font-size:15px;font-weight:650;text-decoration:none}#bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.wide{margin-top:20px;max-width:460px}.wide button{flex:1;padding:0 8px}.prog.on{background:var(--line);margin-top:0}.prog.on i{background:var(--blue)}.prog.on u{background:var(--bg)}
+.pv.no::after{display:none}.go strong{font-size:28px;color:var(--mut)}.opt{display:grid;gap:8px}.opt .tick{width:100%}
+.log{list-style:none;margin:0;padding:0}.log button{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}.log i{font-style:normal;font-size:14px;font-weight:650;color:var(--link)}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font-weight:650;border-radius:12px;padding:12px 18px;margin:0;opacity:0;visibility:hidden;transition:.2s;z-index:9;max-width:90vw}#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
 .sw{display:flex;background:#ffffff1f;border-radius:14px;padding:4px}.sw button{padding:0 18px;border-radius:11px;font-weight:650;color:#fff}.sw [aria-pressed=true]{background:#fff;color:#142c9c}
 .how{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:h}.how li{counter-increment:h;display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:12px;align-items:center;position:relative}.how .fig{border-radius:12px}.how li::before{content:counter(h);position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;background:#ffd02e;color:#0c1238;font-weight:800;font-size:14px;display:grid;place-items:center}
 .vbox{position:relative;aspect-ratio:16/9;background:var(--deep)}.vbox button,.vbox iframe,.vbox img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
@@ -123,7 +128,7 @@ summary{font-weight:650;min-height:44px;display:flex;align-items:center;gap:8px;
 .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:7px;padding:1px 8px;margin-left:6px;vertical-align:1px}.t0{background:var(--blue);color:#fff}.t1{background:var(--yel);color:#0c1238}.t2{box-shadow:inset 0 0 0 1.5px var(--mut)}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.seg button{padding:0 14px;border-radius:12px;background:var(--card);font-weight:600;font-size:15px}.seg [aria-pressed=true]{background:var(--blue);color:#fff}
 .ol{padding-left:22px;display:grid;gap:8px}.lv{display:grid;gap:6px}.lv button{display:flex;gap:12px;text-align:left;align-items:center;background:var(--card);border-radius:12px;padding:10px 14px}.lv b{font-size:20px}.lv [aria-pressed=true]{background:var(--blue);color:#fff}
-#sync{padding-top:22px}
+#sync{padding-top:8px}
 </style></head><body>
 <main id="app"></main>
 <nav id="nav" aria-label="Sezioni"></nav>
