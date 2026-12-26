@@ -32,16 +32,15 @@ const EX={
  hipL:{n:'Stretching per l’anca, primo lato',p:'hip',t:'Ginocchio dietro a terra, porta avanti il bacino.'},
  hipR:{n:'Stretching per l’anca, altro lato',p:'hip',t:'Ginocchio dietro a terra, porta avanti il bacino.'},
  calfL:{n:'Stretching per il polpaccio, primo lato',p:'calf',t:'Mani e piedi a terra, bacino in alto. Un tallone giù, l’altro ginocchio piegato.'},
- calfR:{n:'Stretching per il polpaccio, altro lato',p:'calf',t:'Mani e piedi a terra, bacino in alto. Un tallone giù, l’altro ginocchio piegato.'},
- walk:{n:'Camminata veloce',p:'walk',t:'30 minuti all’aperto, a passo svelto.'}
+ calfR:{n:'Stretching per il polpaccio, altro lato',p:'calf',t:'Mani e piedi a terra, bacino in alto. Un tallone giù, l’altro ginocchio piegato.'}
 };
 const LV=[0,{n:'Flessioni sulle ginocchia',p:'kp',t:EX.kp.t},{n:'Flessioni sulle ginocchia, lente',p:'kp',t:'Scendi in 4 secondi, corpo dritto.'},{n:'Discesa a gambe tese, risalita sulle ginocchia',p:'neg',t:'Scendi in 4 secondi a gambe tese, appoggia le ginocchia e risali.'},{n:'Prime 2-3 complete, poi sulle ginocchia',p:'push',t:'In ogni serie inizia con 2-3 flessioni complete, poi finisci sulle ginocchia.'},{n:'Flessioni complete',p:'push',t:'A terra, anche solo 3-5 per serie.'}];
 // alt = esercizio a corpo libero al posto del rematore, se manca l'elastico
 const DAY={
  1:{id:'A',n:'Parte alta',d:'Petto, schiena, spalle e addome',w:'In stanza',alt:['elb',4,15,20,45],ex:[['kp',4,8,12,75],['row',4,12,15,60],['pike',3,6,8,75],['swim',3,12,12,45],['plank',3,30,30,45]],fin:{e:'climb',r:6,w:30,p:30}},
- 2:{id:'B',n:'Gambe e addome',d:'Gambe, glutei e addome',w:'In stanza',plus:1,ex:[['squatl',4,12,15,60],['lunge',3,8,12,60],['rdl1',3,8,12,45],['sbridge',2,12,15,30],['dead',2,8,10,30]]},
+ 2:{id:'B',n:'Gambe e addome',d:'Gambe, glutei e addome',w:'In stanza',plus:1,ex:[['squatl',4,12,15,60],['lunge',3,8,12,60],['rdl1',3,8,12,45],['sbridge',2,12,15,30],['dead',2,8,10,30]],fin:{e:'march',r:5,w:40,p:20}},
  4:{id:'C',n:'Circuito',d:'Tutto il corpo, a ritmo continuo',w:'In stanza',alt:['wlift'],circ:['squat','kp','lungec','row','burpee','taps']},
- 6:{id:'D',n:'Forza e camminata',d:'Tutto il corpo, poi 30 minuti a passo veloce',w:'A casa',alt:['wlift',4,15,20,45],ex:[['neg',4,4,6,90],['split',4,10,12,75],['row',4,12,15,60],['side',3,20,30,30]],walk:1}
+ 6:{id:'D',n:'Forza completa',d:'Tutto il corpo, con un finale a ritmo vivo',w:'A casa',alt:['wlift',4,15,20,45],ex:[['neg',4,4,6,90],['split',4,10,12,75],['row',4,12,15,60],['side',3,20,30,30]],fin:{e:'march',r:4,w:40,p:20}}
 };
 // primo lunedì: test di forza guidato, poi parte alta leggera con poche flessioni, perché il test ne ha già chieste tante
 const DAY0={id:'0',n:'Test e prima seduta',d:'Petto, schiena e addome',w:'In stanza',alt:['elb',4,15,20,45],ex:[['row',3,12,15,60],['kp',2,6,8,75],['swim',3,12,12,45],['dead',2,10,10,45]]};
