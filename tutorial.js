@@ -60,7 +60,7 @@ const TUT={
   if(st.playerState===0||st.currentTime>=win[1]){st.currentTime=win[0];st.playerState=1;say('seekTo',win[0],true);say('playVideo');return}
   if(!seen&&st.playerState===1&&st.currentTime>=win[0]-.5){seen=true;clearTimeout(late);box0.classList.add('on')}});
  window.stageVideo={
-  has:p=>!!TUT[p]?.v&&navigator.onLine!==false,
+  has:p=>!!TUT[p]?.v&&navigator.onLine!==false&&innerHeight>540,
   hint:p=>TUT[p]?.v?.[3]||'',
   show(stage,p){box0=stage;const v=this.has(p)?TUT[p].v[0]:null;if(!v){pose=id=null;return drop()}if(p===pose&&(f||!seen&&id===v))return;
    pose=p;id=v;st={};win=null;seen=false;held=false;t0=Date.now();stage.classList.remove('on');
