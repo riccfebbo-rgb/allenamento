@@ -1,5 +1,5 @@
 // Funziona anche senza rete: con la rete prende sempre la versione nuova, senza rete usa l'ultima salvata.
-const C='allenamento-9',FILES=['./','index.html','app.js','figure.js','scene.js','tutorial.js','piano.js','scheda.js','manifest.webmanifest','manubrio.svg','manubrio-48.png','manubrio-180.png','manubrio-192.png','manubrio-512.png'];
+const C='allenamento-10',FILES=['./','index.html','app.js','figure.js','scene.js','tutorial.js','piano.js','scheda.js','manifest.webmanifest','manubrio.svg','manubrio-48.png','manubrio-180.png','manubrio-192.png','manubrio-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))));self.skipWaiting()});
 // tocca solo le proprie cache: sullo stesso indirizzo possono esserci altre app
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('allenamento-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
