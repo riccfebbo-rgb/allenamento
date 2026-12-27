@@ -1,6 +1,7 @@
 // Contenuto del piano: esercizi e sedute.
 // START è un lunedì. Per spostare il piano basta cambiare queste due date: test e misure seguono.
-const START='2027-01-04',END='2027-02-28';
+// FIRST è il giorno in cui si fa la prima seduta (test): di solito START, qui la domenica prima.
+const START='2026-12-28',END='2027-02-21',FIRST='2026-12-27';
 const EX={
  march:{n:'Marcia a ginocchia alte',p:'march',t:'Ginocchia all’altezza del bacino, braccia che accompagnano.'},
  arms:{n:'Cerchi con le braccia',p:'arms',t:'Ampi e lenti, 5 in avanti e 5 indietro.'},
