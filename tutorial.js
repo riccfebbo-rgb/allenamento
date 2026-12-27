@@ -41,4 +41,34 @@ const TUT={
  window.videoNote=p=>{const v=TUT[p]?.v;return v?`<p class="mut sm">${v[3]?v[3]+' ':''}Video${v[2]?' in italiano':''} di ${v[1]}, parte senza audio. <a href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener">Apri su YouTube</a></p>`:''};
  // referrerpolicy: YouTube rifiuta il lettore se non sa da quale sito arriva
  window.playVideo=b=>{const id=b.dataset.vid,f=document.createElement('iframe');f.title='Video dell’esercizio';f.referrerPolicy='strict-origin-when-cross-origin';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist=${id}&hl=it`;b.replaceWith(f)};
+
+ // video nella seduta: un solo lettore per tutto l'allenamento, muto, che ripete circa 15 secondi del movimento.
+ // La figura resta sotto e si vede finché il video non parte davvero: senza rete, con rete lenta o se YouTube non risponde.
+ // Punto di partenza come quota della durata, scelto dai fotogrammi: salta sigle, spiegazioni ed errori comuni
+ const FROM={march:.5,arms:.45,squat:.7,inch:.5,push:.7,elb:.5,plank:.45,side:.15,lunge:.15,split:.45,burpee:.45},SPAN=15,HOST='https://www.youtube-nocookie.com';
+ let f=null,box0=null,pose=null,id=null,st={},win=null,seen=false,heard=false,t0=0,late=0,hello=0,held=false;
+ const say=(func,...args)=>f?.contentWindow?.postMessage(JSON.stringify({event:'command',func,args}),HOST);
+ const drop=()=>{clearTimeout(late);clearInterval(hello);f?.remove();f=null;heard=false;box0?.classList.remove('on')};
+ const wait=()=>{clearTimeout(late);late=setTimeout(()=>{if(!seen){if(heard)say('pauseVideo');else drop()}},10000)};
+ addEventListener('message',e=>{if(!f||e.source!==f.contentWindow||e.origin!==HOST)return;let m;try{m=JSON.parse(e.data)}catch{return}heard=true;clearInterval(hello);
+  if(m.event==='onError'){seen=false;box0.classList.remove('on');return}
+  const i=m.info;if(!i||typeof i!=='object')return;const v=i.videoData?.video_id;
+  if(v&&v!==id)return;if(v)st.ok=1;if(!st.ok&&Date.now()-t0<1500)return;
+  for(const k of['playerState','currentTime','duration'])if(i[k]!=null)st[k]=i[k];
+  if(!win&&st.duration>0){const d=st.duration,b=Math.min(d-.6,Math.max(d*(FROM[pose]??.25)+SPAN,8));win=[Math.max(0,Math.min(d*(FROM[pose]??.25),b-8)),b];if((st.currentTime||0)<win[0]-.5){st.currentTime=0;say('seekTo',win[0],true)}}
+  if(!win||held)return;
+  if(st.playerState===0||st.currentTime>=win[1]){st.currentTime=win[0];st.playerState=1;say('seekTo',win[0],true);say('playVideo');return}
+  if(!seen&&st.playerState===1&&st.currentTime>=win[0]-.5){seen=true;clearTimeout(late);box0.classList.add('on')}});
+ window.stageVideo={
+  has:p=>!!TUT[p]?.v&&navigator.onLine!==false,
+  hint:p=>TUT[p]?.v?.[3]||'',
+  show(stage,p){box0=stage;const v=this.has(p)?TUT[p].v[0]:null;if(!v){pose=id=null;return drop()}if(p===pose&&(f||!seen&&id===v))return;
+   pose=p;id=v;st={};win=null;seen=false;held=false;t0=Date.now();stage.classList.remove('on');
+   if(f&&heard)say('loadVideoById',v);
+   else{drop();f=document.createElement('iframe');f.title='Video dell’esercizio';f.referrerPolicy='strict-origin-when-cross-origin';f.allow='autoplay; encrypted-media';f.tabIndex=-1;
+    f.src=`${HOST}/embed/${v}?enablejsapi=1&autoplay=1&mute=1&controls=0&playsinline=1&rel=0&fs=0&disablekb=1&iv_load_policy=3&hl=it&origin=${encodeURIComponent(location.origin)}`;
+    stage.querySelector('.yt').replaceChildren(f);const w=f;hello=setInterval(()=>w.contentWindow?.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),HOST),400)}
+   wait()},
+  hold(on){if(!f||held===on)return;held=on;say(on?'pauseVideo':'playVideo')},
+  stop(){drop();pose=id=box0=null}};
 }
