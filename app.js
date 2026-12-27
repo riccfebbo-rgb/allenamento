@@ -268,13 +268,13 @@ function steps(s){const o=[{k:'time',e:'march',s:60,g:s.mob?'Mobilità':'Riscald
   o.pop();still(o,s.sh?[['chest',45],['hipL',30],['hipR',30]]:[['chest',60],['hipL',45],['hipR',45],['calfL',45],['calfR',45]])}
  while(o.at(-1).k==='rest')o.pop();if(!s.sh&&s.id==='A')still(o,[['chest',45]]);if(!s.sh&&s.id==='B')still(o,[['hipL',45],['hipR',45]]);return o}
 function startPlay(date,from){const s=session(date)||(date===TESTS[1]?FIN:inPlan(date)?MOB:null);if(!s)return;P={date,s,st:steps(s),i:0,t0:Date.now(),try:date>today(),run:false,left:null,end:0,val:null};
- if(!s.mob&&!s.ft&&from?.sh!=null&&from.sh!==isShort(date)){shortSel[date]=from.sh;return startPlay(date,{...from,sh:null})}const o=from||(active()&&P0().date===date?P0():null);if(o){P.i=Math.min(o.i,P.st.length-1);P.t0=o.t0||P.t0;P.val=o.val??null}
+ if(!s.mob&&!s.ft&&from?.sh!=null&&from.sh!==isShort(date)){shortSel[date]=from.sh;return startPlay(date,{...from,sh:null})}const o=from||(active()&&P0().date===date?P0():null);if(o){P.i=Math.min(o.i,P.st.length-1);P.t0=o.t0||P.t0;P.val=num(o.val)??null}
  audio();beep('go');lock();if(!play.open)play.showModal();clearInterval(iv);iv=setInterval(tick,150);enter(!!o,!!o)}
 const cur=()=>P.st[P.i],hard=()=>P.s.week>=5&&P.s.week<8,info=st=>st.x||exo(st.e,hard()),prev=x=>logs(x.id,P.date).filter(l=>x.id!=='kp'||l.kl===lvl()).at(-1);
 function lastVal(x,i){if(rec(P.date).s?.[x.id]?.[i]!=null&&!P.try)return rec(P.date).s[x.id][i];const td=i&&!P.try?rec(P.date).s?.[x.id]?.[i-1]:null;if(num(td)!=null)return td;
  const p=Object.keys(data).filter(k=>k<P.date&&data[k].s?.[x.id]&&(x.id!=='kp'||data[k].kl===lvl())).sort().at(-1);return p&&num(data[p].s[x.id][i])!=null?Math.max(x.lo,data[p].s[x.id][i]):x.lo}
 function enter(paused,keepVal){const s=cur();P.left=null;P.run=false;P.beep=null;
- if(s.f){if(!keepVal||P.val==null)P.val=s.f==='pl'&&P.upv?P.upv:(!P.try&&num(rec(P.date)[s.f]))??{kp:10,fp:0,pl:30}[s.f]}
+ if(s.f){if(!keepVal||P.val==null)P.val=s.f==='pl'&&P.upv?P.upv:(P.try?null:num(rec(P.date)[s.f]))??{kp:10,fp:0,pl:30}[s.f]}
  else if(s.k==='up')P.upv=0;
  else if(s.x&&!keepVal)P.val=s.k==='hold'&&s.log&&P.val?P.val:lastVal(s.x,s.i);
  if(s.k==='rest'||s.k==='work'||s.auto){P.left=s.s*1000;if(!paused)go()}else if(s.k==='time')P.left=s.s*1000;
