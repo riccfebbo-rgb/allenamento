@@ -38,6 +38,9 @@ const POSE={
  const ik=(p,t,l1,l2,s)=>{ if(t.length===4)return[[t[0],t[1]],[t[2],t[3]]];
   const dx=t[0]-p[0],dy=t[1]-p[1],d=Math.hypot(dx,dy)||.1,D=Math.max(1,Math.min(d,l1+l2-.05)),ux=dx/d,uy=dy/d,x=(D*D+l1*l1-l2*l2)/(2*D),h=Math.sqrt(Math.max(0,l1*l1-x*x));
   return[[p[0]+ux*x+uy*h*s,p[1]+uy*x-ux*h*s],[p[0]+ux*D,p[1]+uy*D]]};
+ // esercizi a gambe tese: quando la gamba è quasi distesa il ginocchio va in linea, senza scatti
+ const TESE=new Set(['push','taps','plank','side','side0','swim','wlift','inch','climb','pike','burpee']);
+ const tesa=(p,t,...r)=>{const[k,q]=ik(p,t,...r);if(t.length===4)return[k,q];const w=Math.max(0,Math.min(1,(Math.hypot(t[0]-p[0],t[1]-p[1])-43)/7)),m=[(p[0]+q[0])/2,(p[1]+q[1])/2];return[mix(k,m,w),q]};
  const full=p=>({ha:p.a,ft:[0,0],...p});
  const mix=(a,b,t)=>Array.isArray(a)?a.map((v,i)=>v+(b[i]-v)*t):a+(b-a)*t;
  const n=v=>v.toFixed(1),L=(c,w,...p)=>`<polyline points="${p.map(q=>n(q[0])+','+n(q[1])).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -47,7 +50,7 @@ const POSE={
   for(const k of['h','a','ha','n','f','l','r','ft'])r[k]=mix(A[k],B[k],t);return r};
  // persona, terreno a y=122
  window.person=(id,sec=0)=>{const e=POSE[id],p=poseAt(id,sec),c=Math.cos(p.a*rad),s=-Math.sin(p.a*rad),S=[p.h[0]+44*c,p.h[1]+44*s];
-  const el=-1,an=ik(S,p.n,20,20,el),af=ik(S,p.f,20,20,el),ln=ik(p.h,p.l,27,27,1),lf=ik(p.h,p.r,27,27,1);
+  const el=-1,an=ik(S,p.n,20,20,el),af=ik(S,p.f,20,20,el),kn=TESE.has(id)?tesa:ik,ln=kn(p.h,p.l,27,27,1),lf=kn(p.h,p.r,27,27,1);
   const hx=S[0]+15.5*Math.cos(p.ha*rad),hy=S[1]-15.5*Math.sin(p.ha*rad),fa=(p.ha-90)*rad,fx=Math.cos(fa),fy=-Math.sin(fa);
   const foot=(q,a,col)=>L(col,6.5,q,[q[0]+8*Math.cos(a*rad),q[1]+8*Math.sin(a*rad)]);
   const leg=(j,a,sk,sh,so)=>L(sk,9,p.h,j[0],j[1])+L(sh,12.5,p.h,lerp(p.h,j[0],.62))+foot(j[1],a,so);

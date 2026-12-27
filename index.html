@@ -173,5 +173,11 @@ summary{font-weight:650;min-height:44px;display:flex;align-items:center;gap:8px;
 <script src="piano.js"></script>
 <script src="scheda.js"></script>
 <script src="app.js"></script>
-<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>
+// Una pagina lasciata aperta si aggiorna da sola quando esce una versione nuova, mai durante una seduta o mentre si scrive.
+if('serviceWorker'in navigator){const sw=navigator.serviceWorker;let had=!!sw.controller,nuova=false;
+ const prova=()=>{if(nuova&&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('input,textarea,select')){nuova=false;location.reload()}};
+ sw.addEventListener('controllerchange',()=>{if(had)nuova=true;had=true;prova()});setInterval(prova,2000);
+ sw.register('sw.js').then(r=>{const cerca=()=>{if(!document.hidden)r.update().catch(()=>{})};document.addEventListener('visibilitychange',cerca);addEventListener('focus',cerca);setInterval(cerca,6e5)}).catch(()=>{})}
+</script>
 </body></html>
