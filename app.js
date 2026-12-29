@@ -75,15 +75,15 @@ function adapt(s){if(!inPlan(s)||rec(s).nad)return 0;const p=sessDates.filter(x=
 const noBand=LS.get('all-noband')||{},bandKey=s=>D(s).getDay()===6?s:add(START,(week(s)-1)*7),isNoBand=(s,d)=>{const q=rec(s).s||{};return d.alt?q.row?false:q[d.alt[0]]?true:!!noBand[bandKey(s)]:false};
 // partenza morbida: con meno di 10 flessioni sulle ginocchia nel test, la prima settimana è più corta e le flessioni partono da poche ripetizioni.
 // Ogni volta che completi 3 serie al massimo previsto si sale di un gradino, fino alle ripetizioni normali
-const PU=[[4,6],[6,8],[8,10]],soft=()=>num(rec(START).kp)!=null&&rec(START).kp<10;
+const PU=[[4,6],[6,8],[8,10]],kp0=()=>num(rec(START).kp)??num(rec(Object.keys(data).filter(k=>k<START&&num(data[k].kp)!=null).sort().at(-1)).kp),soft=()=>kp0()!=null&&kp0()<10; // vale anche un test fatto prima dell'inizio
 function puStep(s){if(!soft()||lvl()>1)return PU.length;let n=0;for(const l of logs('kp',s))if(l.k!==START&&l.kl===1&&n<PU.length&&l.v.length>=3&&l.v.every(v=>v>=PU[n][1]))n++;return n}
 function session(s){const zero=s===TESTS[0];if(!zero&&!inPlan(s)||s===TESTS[1])return null;const d=zero?DAY0:DAY[D(s).getDay()];if(!d)return null;const w=zero?1:load(s);
  const ad=adapt(s),sh=!zero&&isShort(s),o={...d,w8:w===8,week:w,back:zero?0:week(s)-w,place:where(s)===s?d.w:[5,6,0].includes(D(where(s)).getDay())?DAY[6].w:DAY[1].w,ad,sh};
- const ps=zero?PU.length:puStep(s),sw=!zero&&w===1&&soft(),pu=ps<PU.length;o.soft=sw||pu;
+ const ps=zero?PU.length:puStep(s),sw=!zero&&w===1&&soft(),pu=ps<PU.length;o.soft=sw||pu||zero&&soft();
  const nb=isNoBand(s,d);o.alt=d.alt?.[0];o.nb=nb;
  // burpee dalla settimana 3: prima si passa in plank camminando con le mani
  if(d.circ)o.circ=d.circ.map(id=>nb&&id==='row'?d.alt[0]:w<3&&id==='burpee'?'inch':id);
- o.ex=(d.ex||[]).filter(q=>!(sw&&q[0]==='sbridge')).map(q=>nb&&q[0]==='row'?d.alt:q).map(([id,n,lo,hi,rest,fin],i)=>{if(id==='neg'&&lvl()===5){id='push';lo=5;hi=8}if(pu&&(id==='kp'||id==='neg')){const sab=id==='neg';id='kp';n=3;[lo,hi]=sw&&sab?[3,5]:PU[ps];if(sab)rest=75}const hard=tier(id,s,w,lo,hi),e=exo(id,hard);if(id==='kp'&&lvl()===5){lo=3;hi=5}if(id==='plank'&&hard){lo=45;hi=60}
+ o.ex=(d.ex||[]).filter(q=>!(sw&&q[0]==='sbridge')).map(q=>nb&&q[0]==='row'?d.alt:q).map(([id,n,lo,hi,rest,fin],i)=>{if(id==='neg'&&lvl()===5){id='push';lo=5;hi=8}if(pu&&(id==='kp'||id==='neg')){const sab=id==='neg';id='kp';n=3;[lo,hi]=sw&&sab?[3,5]:PU[ps];if(sab)rest=75}if(zero&&o.soft&&id==='kp')[lo,hi]=PU[0];const hard=tier(id,s,w,lo,hi),e=exo(id,hard);if(id==='kp'&&lvl()===5){lo=3;hi=5}if(id==='plank'&&hard){lo=45;hi=60}
   if(w===1&&!zero&&n>2&&!(pu&&id==='kp'))n--;if(sw){if(id!=='kp')n=Math.min(n,2);if(['squatl','lunge','rdl1'].includes(id))rest=75}if((w===3||w===4)&&i<(d.plus||2))n++;if(w===8)n=Math.ceil(n/2);if(w===7)rest-=15;if(ad<0&&i<2&&n>2)n--;if(ad>0){const q=EX[id].sec?5:2;lo+=q;hi+=q}if(sh){n=Math.min(n,i<2?3:2);rest=Math.min(rest,60)}return{id,...e,sets:n,lo,hi,rest,fin,up:hard&&!!EX[id].h}}).slice(0,sh?3:9);
  if(sh)o.fin=null;
  if(d.fin&&!sh)o.fin={...d.fin,r:w===8?3:sw?3:w===1&&d.id!=='A'?d.fin.r-1:d.fin.r};
@@ -297,7 +297,7 @@ const cur=()=>P.st[P.i],hard=()=>P.s.week>=5&&P.s.week<8,info=st=>st.x||(st.e===
 function lastVal(x,i){if(rec(P.date).s?.[x.id]?.[i]!=null&&!P.try)return rec(P.date).s[x.id][i];const td=i&&!P.try?rec(P.date).s?.[x.id]?.[i-1]:null;if(num(td)!=null)return td;if(x.id==='kp'&&P.s.soft)return x.lo;
  const p=Object.keys(data).filter(k=>k<P.date&&data[k].s?.[x.id]&&(x.id!=='kp'||data[k].kl===lvl())).sort().at(-1);return p&&num(data[p].s[x.id][i])!=null?Math.max(x.lo,data[p].s[x.id][i]):x.lo}
 function enter(paused,keepVal){const s=cur();P.left=null;P.run=false;P.beep=null;
- if(s.f){if(!keepVal||P.val==null)P.val=s.f==='pl'&&P.upv?P.upv:(P.try?null:num(rec(P.date)[s.f]))??{kp:10,fp:0,pl:30}[s.f]}
+ if(s.f){if(!keepVal||P.val==null)P.val=s.f==='pl'&&P.upv?P.upv:(P.try?null:num(rec(P.date)[s.f]))??{kp:kp0()??10,fp:0,pl:30}[s.f]}
  else if(s.k==='up')P.upv=0;
  else if(s.x&&!keepVal)P.val=s.k==='hold'&&s.log&&P.val?P.val:lastVal(s.x,s.i);
  if(s.k==='rest'||s.k==='work'||s.auto){P.left=s.s*1000;if(!paused)go()}else if(s.k==='time')P.left=s.s*1000;
